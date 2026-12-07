@@ -11,7 +11,11 @@ Home Assistant 2026.8.0 or later. The frontend tag this release was verified aga
 ## Installing
 
 <!-- ha-marketplace:exclude-start -->
-Add this repository to HACS as a custom repository of category **Dashboard** (plugin):
+On Home Assistant 2026.11 and later, install card-mod from the Marketplace, which replaces HACS:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_card-mod&category=plugin)
+
+On Home Assistant versions before 2026.11, add this repository to HACS as a custom repository of category **Dashboard** (plugin):
 
 [![Open your Home Assistant instance and add this repository to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=trooperthorn&repository=ha_card-mod&category=plugin)
 
