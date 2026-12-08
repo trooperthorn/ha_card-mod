@@ -1,6 +1,6 @@
 {
   "name": "card-mod",
-  "version": "2026.09.08.1",
+  "version": "2026.12.08.1",
   "description": "Add CSS styles to almost any Home Assistant dashboard element from card config or themes",
   "main": "dist/card-mod.js",
   "type": "module",
