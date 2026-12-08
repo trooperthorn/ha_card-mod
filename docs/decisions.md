@@ -37,3 +37,7 @@ Pinning the frontend source in the repository would mean committing a copy of th
 ## 2026-09-08: upstream `stale.yml` removed, issue templates kept
 
 Auto-closing issues on a fork with one maintainer hides information. The bug report and feature request templates still describe useful fields and stay.
+
+## 2026-12-08: eslint 10 flat config and @rollup/plugin-commonjs 29 to clear npm audit
+
+`npm audit --audit-level=moderate` failed with 21 findings. Most were fixed in place by `npm audit fix`; the rest came from glob and minimatch pulled by `@rollup/plugin-commonjs` 25, eslint 8 (through `file-entry-cache` and `rimraf`) and typescript-eslint 7. The fix is the real upgrade rather than npm `overrides`: commonjs 29 no longer depends on glob, and eslint 10 with typescript-eslint 8 no longer pull the vulnerable ranges. `.eslintrc.cjs` becomes `eslint.config.js` with the same rule set: typescript-eslint recommended plus prettier and the same two overrides. typescript-eslint 8 added `no-unused-expressions` to recommended and changed the `no-unused-vars` `caughtErrors` default; both are set back to the 7.x behaviour so the upgrade changes tooling, not policy. The rename of `ban-types` into three narrower rules and of `no-var-requires` into `no-require-imports` is kept as typescript-eslint ships it. The bundle is byte-identical (95,304 bytes, same SHA-256) before and after, so `dist/card-mod.js` does not change.
