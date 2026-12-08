@@ -10,11 +10,17 @@ Home Assistant 2026.8.0 or later. The frontend tag this release was verified aga
 
 ## Installing
 
-Add this repository to HACS as a custom repository of category **Dashboard** (plugin):
+<!-- ha-marketplace:exclude-start -->
+On Home Assistant 2026.11 and later, install card-mod from the Marketplace, which replaces HACS:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_card-mod&category=plugin)
+
+On Home Assistant versions before 2026.11, add this repository to HACS as a custom repository of category **Dashboard** (plugin):
 
 [![Open your Home Assistant instance and add this repository to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=trooperthorn&repository=ha_card-mod&category=plugin)
 
 HACS installs `card-mod.js` and registers the resource `/hacsfiles/ha_card-mod/card-mod.js` on dashboards with a managed resource list. The file is also attached to every GitHub release and committed at `dist/card-mod.js`, so a manual install can copy it to `www/` and add a `module` resource pointing at it.
+<!-- ha-marketplace:exclude-end -->
 
 ### Theme support needs `extra_module_url`
 
