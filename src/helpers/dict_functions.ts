@@ -5,6 +5,9 @@ export function merge_deep(target: any, source: any) {
 
   if (isObject(target) && isObject(source)) {
     for (const key in source) {
+      // Theme YAML is untrusted input: never merge into Object.prototype.
+      if (key === "__proto__" || key === "constructor" || key === "prototype")
+        continue;
       if (isObject(source[key])) {
         if (!target[key]) Object.assign(target, { [key]: {} });
         if (typeof target[key] === "string") target[key] = { ".": target[key] };

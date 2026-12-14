@@ -8,7 +8,7 @@ export class ModdedElement extends LitElement {
 
   setConfig(_orig, config, ...args) {
     _orig?.(config, ...args);
-    this._cardMod.forEach((cm) => {
+    this._cardMod?.forEach((cm) => {
       cm.variables = { config };
       cm.styles = config.card_mod?.style || {};
     });
@@ -17,7 +17,7 @@ export class ModdedElement extends LitElement {
   updated(_orig, ...args) {
     _orig?.(...args);
     Promise.all([this.updateComplete]).then(() =>
-      this._cardMod.forEach((cm) => cm.refresh?.()),
+      this._cardMod?.forEach((cm) => cm.refresh?.()),
     );
   }
 }
@@ -116,6 +116,8 @@ export async function apply_card_mod(
   if (!has_own_config && !element._cardMod?.length && !theme_may_style(type)) {
     debug("Nothing to apply, skipping element of type:", type);
     if (cls) element.classList?.add(cls);
+    // Patched wrappers and hosts read _cardMod, so it must exist even when nothing is applied.
+    element._cardMod = element._cardMod || [];
     return;
   }
 
